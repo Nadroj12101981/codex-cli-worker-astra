@@ -15,5 +15,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/Nadroj12101981/codex-cli-worker-astra/issues",
   "single_config_entry": true,
-  "version": "0.1.89"
+  "version": "0.1.90"
 }

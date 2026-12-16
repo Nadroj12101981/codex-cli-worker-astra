@@ -124,6 +124,7 @@ REASONING_EFFORTS = {"minimal", "low", "medium", "high", "xhigh"}
 REASONING_SUMMARIES = {"concise", "detailed", "none"}
 # Model choices for the bundled CLI. Availability depends on the signed-in account.
 CHAT_MODELS = (
+    ("gpt-6.3-astra", "GPT-6.3 Astra", ("low", "medium", "high", "xhigh", "max", "ultra")),
     ("gpt-6.2-sol", "GPT-6.2 Sol", ("low", "medium", "high", "xhigh", "max", "ultra")),
     ("gpt-6.2-astra", "GPT-6.2 Astra", ("low", "medium", "high", "xhigh", "max", "ultra")),
     ("gpt-6-astra", "GPT-6 Astra", ("low", "medium", "high", "xhigh", "max", "ultra")),

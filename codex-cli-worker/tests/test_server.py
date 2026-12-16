@@ -526,11 +526,11 @@ class ModelSelectionTests(unittest.TestCase):
             (SERVER_PATH.parent / "config.yaml").read_text(encoding="utf-8")
         )
 
-        self.assertEqual(config["options"]["codex_model"], "gpt-6.2-astra")
+        self.assertEqual(config["options"]["codex_model"], "gpt-6.3-astra")
         self.assertEqual(server.DEFAULT_OPTIONS["codex_model"], "default")
         self.assertEqual(
             config["schema"]["codex_model"],
-            "list(default|gpt-6.2-sol|gpt-6.2-astra|gpt-6-astra|gpt-6.1-sol|gpt-6.1-terra|"
+            "list(default|gpt-6.3-astra|gpt-6.2-sol|gpt-6.2-astra|gpt-6-astra|gpt-6.1-sol|gpt-6.1-terra|"
             "gpt-6-sol|gpt-6-luna|gpt-5.6-sol|gpt-5.6-terra|gpt-5.6-luna|gpt-5.5)",
         )
 

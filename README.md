@@ -12,10 +12,10 @@ Cette distribution est dérivée du [Worker Codex amont v0.1.88](https://github.
 ```sh
 python3 -m pip install aiohttp flask pyyaml requests websocket-client
 python3 -m unittest discover -s codex-cli-worker/tests
-python3 scripts/build_hacs_release.py v0.1.89 /tmp/astra-release
+python3 scripts/build_hacs_release.py v0.1.90 /tmp/astra-release
 ```
 
-Le workflow de publication associé au tag `v0.1.89` construit l’archive de l’intégration et les images du Worker. Une installation depuis la boutique exige une image GHCR accessible sans authentification.
+Le workflow de publication associé au tag `v0.1.90` construit l’archive de l’intégration et les images du Worker. Une installation depuis la boutique exige une image GHCR accessible sans authentification.
 
 ## Licence
 

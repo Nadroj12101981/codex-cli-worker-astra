@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.90
+
+- Inclut Codex CLI 0.178.0 et propose GPT-6.3 Astra dans les options Supervisor et les conversations.
+- Vérifie la version et le catalogue Codex dans la construction des images amd64 et ARM64.
+
 ## 0.1.89
 
 - Première version Astra, dérivée du Worker amont 0.1.88.

@@ -3,7 +3,7 @@ FROM $BUILD_FROM
 
 ARG BUILD_VERSION=dev
 ARG BUILD_ARCH=amd64
-ARG CODEX_VERSION=0.172.0
+ARG CODEX_VERSION=0.178.0
 
 LABEL \
     io.hass.version="${BUILD_VERSION}" \
@@ -53,6 +53,9 @@ RUN pip3 install --no-cache-dir --break-system-packages \
     qrcode \
     requests \
     websocket-client
+
+COPY tests/check_bundled_model.py /opt/check_bundled_model.py
+RUN timeout 60 python3 /opt/check_bundled_model.py /usr/local/bin/codex "${CODEX_VERSION}" gpt-6.3-astra
 
 WORKDIR /data
 

@@ -28,3 +28,9 @@ Les copies contenant l’authentification ou des paramètres privés doivent res
 1. Démarrer Astra seul. Ouvrir la configuration de l’intégration Codex existante et utiliser **Reconfigurer** pour découvrir Astra et provisionner son jeton interne.
 2. Vérifier le compte Codex connecté, la liste des conversations, l’ouverture d’une ancienne conversation avec ses pièces jointes, puis la reprise avec une demande de lecture seule. Comparer les options et vérifier les règles de navigateur utilisées. Tester la commande à distance si elle était configurée.
 3. En cas d’échec, arrêter Astra, redémarrer le Worker amont et reconfigurer l’intégration vers lui. Les données privées de l’ancien Worker restent disponibles. Conserver les nouvelles conversations éventuellement créées sous Astra avant tout retour arrière. Une session Codex expirée ou révoquée par le fournisseur requiert une nouvelle connexion.
+
+### Sélection du modèle et authentification
+
+À partir de la version 0.1.90, les installations neuves sélectionnent GPT‑6.3 Astra. Après une mise à jour, les options et les conversations existantes conservent leur sélection. Choisir `gpt-6.3-astra` dans les options du Worker ou dans la conversation concernée. L’accès effectif dépend du compte OpenAI utilisé.
+
+Si Codex renvoie « 401 Missing bearer or basic authentication » sur `api.openai.com/v1/responses`, vérifier le statut de connexion dans le panneau du Worker Astra. Chaque Worker lit ses propres données dans `/data/codex-home`. Pour un abonnement ChatGPT éligible, reconnecter Astra via le code d’appareil si la session est absente ou expirée. Pour un fournisseur configuré sur l’API OpenAI, vérifier l’authentification de ce fournisseur avec une clé API valide. Le jeton de l’intégration Home Assistant sert à sa communication avec le Worker. Vérifier la connexion avec une nouvelle tâche de lecture seule.
