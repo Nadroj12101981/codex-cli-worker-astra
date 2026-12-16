@@ -25,6 +25,7 @@ jobs:
       PUBLISH_LATEST: ${{ inputs.publish_latest }}
     outputs:
       version: ${{ steps.version.outputs.version }}
+      registry_prefix: ${{ steps.version.outputs.registry_prefix }}
       image_tags: ${{ steps.version.outputs.image_tags }}
     steps:
       - uses: actions/checkout@v6
@@ -43,6 +44,7 @@ jobs:
             exit 1
           fi
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          echo "registry_prefix=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "${GITHUB_OUTPUT}"
           {
             echo "image_tags<<EOF"
             echo "${version}"
@@ -68,6 +70,7 @@ jobs:
         with:
           architectures: ${{ env.ARCHITECTURES }}
           image-name: ${{ env.IMAGE_NAME }}
+          registry-prefix: ${{ needs.version.outputs.registry_prefix }}
 
   build:
     name: Build ${{ matrix.arch }} image
@@ -115,5 +118,6 @@ jobs:
           architectures: ${{ env.ARCHITECTURES }}
           container-registry-password: ${{ secrets.GITHUB_TOKEN }}
           image-name: ${{ env.IMAGE_NAME }}
+          registry-prefix: ${{ needs.version.outputs.registry_prefix }}
           image-tags: |
             ${{ needs.version.outputs.image_tags }}
